@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,29 +29,31 @@ import androidx.compose.ui.unit.sp
 import com.personal.timer.ui.theme.TimerTheme
 
 @Composable
-fun Clock(
+fun ClockView(
     currentTime: String,
     selectedTimeZone: android.icu.util.TimeZone,
     onTimeZoneSelected: (String) -> Unit
 ) {
     // UI layout for displaying the clock
     Column(
-        modifier = Modifier.fillMaxSize()
-            .background(color = Color.Black),
+        modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         // Display the time zone name
         Text("${selectedTimeZone.id} Clock",
-            fontWeight = FontWeight.Bold,
-            color = Color.White,
-            fontSize = 24.sp,
+            style = MaterialTheme.typography.headlineLarge.copy(
+                fontWeight = FontWeight.Bold
+            ),
+            color = MaterialTheme.colorScheme.onBackground,
         )
         // Display the current time
         Text(
             text = currentTime,
-            color = Color.White,
-            fontSize = 32.sp,
+            style = MaterialTheme.typography.headlineMedium.copy(
+                fontWeight = FontWeight.Bold
+            ),
+            color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(5.dp)
         )
         // Dropdown menu for selecting a time zone
@@ -101,7 +104,7 @@ fun TimeZoneDropdown(onTimeZoneSelected: (String) -> Unit) {
 @Composable
 fun ClockPreview() {
     TimerTheme {
-        Clock(currentTime = "10:45 AM",
+        ClockView(currentTime = "10:45 AM",
             selectedTimeZone = TimeZone.getDefault(),
             onTimeZoneSelected = {})
     }

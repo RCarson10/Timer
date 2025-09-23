@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.personal.timer.ui.theme.viewModel.ClockViewModel
-import com.personal.timer.ui.theme.views.Clock
+import com.personal.timer.ui.theme.views.ClockView
 
 @Composable
 fun ClockScreen(
@@ -24,7 +24,7 @@ fun ClockScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Clock(
+        ClockView(
             currentTime = currentTime,
             selectedTimeZone = selectedTimeZone,
             onTimeZoneSelected = { timeZoneId ->

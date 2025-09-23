@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.personal.timer.data.LapTime
 import com.personal.timer.repository.StopwatchRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
