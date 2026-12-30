@@ -1,5 +1,6 @@
 package com.personal.timer.ui.theme.viewModel
 
+import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -10,6 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 enum class TimerState {
     RUNNING,
@@ -30,7 +32,10 @@ class TimerViewModel @Inject constructor() : ViewModel() {
     private var timerJob: Job? = null
 
 
+
      fun startTimer(duration: Long) {
+         val endTime = SystemClock.elapsedRealtime() + duration
+
         _remainingTime.value = duration
         _timerState.value = TimerState.RUNNING
          timerJob?.cancel()
@@ -41,9 +46,9 @@ class TimerViewModel @Inject constructor() : ViewModel() {
              _timerState.value = TimerState.RUNNING
 
              while (remaining > 0 && _timerState.value == TimerState.RUNNING) {
-                 delay(1000)
-                 remaining -= 1000
+                 remaining = endTime - SystemClock.elapsedRealtime()
                  _remainingTime.value = remaining
+                 delay(100L.milliseconds)
              }
 
              if (remaining <= 0) {
@@ -76,6 +81,14 @@ class TimerViewModel @Inject constructor() : ViewModel() {
     fun resumeTimer() {
         if (_timerState.value == TimerState.PAUSED) {
             _timerState.value = TimerState.RUNNING
+            timerJob = viewModelScope.launch {
+                var remaining = _remainingTime.value
+                while (remaining > 0 && _timerState.value == TimerState.RUNNING) {
+                    delay(1000.milliseconds)
+                    remaining -= 1000
+                    _remainingTime.value = remaining
+                }
+            }
         }
     }
 
